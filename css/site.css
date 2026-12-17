@@ -127,3 +127,19 @@
   #aac .frame--photo, #unite .frame--photo { aspect-ratio: 4 / 3; }
   #unite .frame--photo { order: 2; }
 }
+
+/* palette harmonisée sur le logo : noir et or champagne */
+.stars { color: var(--accent); }
+.ground-inverse .stars { color: var(--p-inv-accent); }
+.checks li::before { background: var(--accent); }
+.tag { background: var(--p-inv-accent); color: var(--p-ink); }
+.card--plan { border-color: var(--line); }
+.card--plan .price { color: var(--ink); }
+/* fermeture sur fond noir : le formulaire en carte claire, lisible */
+.closing.ground-inverse .close--form .card {
+  --bg: var(--p-bg); --surface: var(--p-surface); --ink: var(--p-ink); --muted: var(--p-muted);
+  --card: var(--p-bg); --action: var(--p-action); --action-ink: var(--p-action-ink); --accent: var(--p-accent);
+  --line: color-mix(in oklab, var(--p-ink) 11%, transparent); --line-strong: color-mix(in oklab, var(--p-ink) 20%, transparent);
+  background: var(--p-bg); color: var(--p-ink); border-color: transparent;
+}
+.closing.ground-inverse a:hover { color: var(--p-inv-accent); }
