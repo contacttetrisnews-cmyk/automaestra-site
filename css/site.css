@@ -105,9 +105,25 @@
   #agence .contact-ic { display: none; }
   #agence .map { aspect-ratio: 4 / 3; }
   #questions .faq__item:nth-child(n+4) { display: none; }
-  #aac .frame--photo, #unite .frame--photo { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 639px) {
-  #aac .frame--photo, #unite .frame--photo { aspect-ratio: 5 / 2; }
   #unite p.muted, #aac .t-lead + .rows small { display: none; }
+}
+
+/* placement des photos : le sujet de chaque image reste dans le cadre */
+.nowrap { white-space: nowrap; }
+.img-accueil { object-position: 22% 45% !important; }
+.img-sim { object-position: 50% 40% !important; }
+.img-agence { object-position: 50% 30% !important; }
+.img-voiture { object-position: 40% 60% !important; }
+#aac .frame--photo, #unite .frame--photo { aspect-ratio: 1 / 1; }
+@media (max-width: 1023px) {
+  /* le hero mobile montre la voiture entière, sans la carte horaires par-dessus */
+  .hero__media .ly-float { display: none; }
+  .hero__media img { object-position: 35% 60% !important; }
+  .plans > .frame--photo { min-height: 0; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 639px) {
+  #aac .frame--photo, #unite .frame--photo { aspect-ratio: 4 / 3; }
+  #unite .frame--photo { order: 2; }
 }
