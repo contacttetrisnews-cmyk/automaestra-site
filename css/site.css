@@ -1,0 +1,113 @@
+/* Auto Maestra : styles de page, partagés par l'accueil et les tarifs (au-dessus du design system) */
+.nav__logo img { display: block; width: 40px; height: 40px; border-radius: var(--r-sm); }
+.hero__lead b, .hero-facts b { font-weight: 500; color: var(--ink); }
+
+/* hero : la note Google et l'adresse, sous le texte */
+.hero-facts { list-style: none; margin: var(--s-5) 0 var(--s-6); padding: 0; display: grid; gap: var(--s-2); }
+.hero-facts li { display: flex; gap: var(--s-3); align-items: center; }
+.stars { color: var(--accent); letter-spacing: .08em; }
+.pin { width: 10px; height: 10px; margin: 0 4px; border-radius: 999px; background: var(--ink); flex: none; }
+
+.group-title { font-size: var(--t-card); font-weight: 500; margin: var(--s-3) 0 0; }
+.card--plan .price { margin: var(--s-2) 0; }
+
+/* avis */
+.rating { display: flex; align-items: baseline; gap: var(--s-4); flex-wrap: wrap; margin: 0; }
+.rating__score { font: var(--display-weight) var(--t-stat)/1 var(--font-display); letter-spacing: var(--display-tracking); }
+.review { display: grid; gap: var(--s-3); align-content: start; }
+.review p { margin: 0; }
+.review__head { display: flex; justify-content: space-between; gap: var(--s-3); align-items: baseline; }
+.review__name { font-weight: 500; }
+.review__meta { color: var(--muted); font-size: var(--t-small); }
+#avis [data-avis-list] { align-items: start; margin-top: var(--s-7); }
+
+/* agence : le plan OpenStreetMap */
+.map { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.map > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.open-now { font-weight: 500; margin: 0; }
+
+/* formulaire */
+.check { display: flex; gap: var(--s-3); align-items: flex-start; }
+.check input { width: 20px; height: 20px; margin-top: 3px; flex: none; accent-color: var(--ink); }
+.check label { font-size: var(--t-small); color: var(--ink); }
+
+/* tarifs : les lignes de prix */
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.rows__value s { color: var(--muted); font-weight: 400; margin-right: var(--s-2); }
+.tag { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--s-3); margin-left: var(--s-2); border-radius: 999px;
+       background: var(--ink); color: var(--bg); font: 500 var(--t-label)/1 var(--font-text); vertical-align: middle; }
+.frame--photo { aspect-ratio: 1 / 1; }
+
+/* hero : les faits l'un sous l'autre */
+.hero__text .hero-facts { display: grid; grid-template-columns: 1fr; }
+/* forfait : la ligne de faits sous les prix */
+#forfait .stats { margin-top: var(--s-8); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+#forfait .stats dt { color: var(--ink); }
+/* avis : la carte qui invite à laisser un avis */
+.review--cta { background: transparent; border: 1px dashed var(--line-strong); box-shadow: none; }
+/* agence : un plan carré, aussi haut que le texte */
+.map { aspect-ratio: 1 / 1; max-height: calc(100svh - 200px); width: 100%; }
+/* fermeture : l'appel à gauche, le formulaire à droite */
+.close--form .btn--xl { align-self: start; }
+.check label a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* corrections après contrôle */
+.pin { margin: 0; }
+.stars { color: #7a5a10; }
+.g-ic { width: 20px; height: 20px; flex: none; display: inline-block; vertical-align: -4px; margin-right: var(--s-2); }
+.g-line { display: inline-flex; align-items: center; }
+.review__meta { display: flex; align-items: center; }
+.plans { align-items: stretch; }
+.plans > .frame--photo { aspect-ratio: auto; min-height: 320px; }
+.contact-ic { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.contact-ic a { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 500; }
+.contact-ic a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.contact-ic .ic { width: 28px; height: 28px; object-fit: contain; }
+.check { min-height: 44px; }
+@media (max-width: 639px) { .rating__score { font-size: 26px; } }
+.rows__value { white-space: nowrap; text-align: right; }
+@media (max-width: 639px) { .rows__value s { display: block; margin: 0; } }
+/* tour 2 */
+.hero-facts li { display: block; }
+@media (max-width: 1023px) { .hero-facts .fact-desk { display: none; } .hero-facts { margin: var(--s-4) 0 var(--s-5); } }
+.review-rows { list-style: none; margin: 0; padding: 0; display: grid; }
+.review-rows > .review { padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+.review-rows > .review:first-child { padding-top: 0; }
+.links-row { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin: 0; }
+.legal-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; }
+.legal-links a { min-height: 44px; display: inline-flex; align-items: center; }
+#agence .map { aspect-ratio: auto; height: min(680px, calc(100svh - 220px)); }
+@media (max-width: 1023px) { #agence .map { height: auto; aspect-ratio: 1 / 1; } }
+.ic-phone { width: 28px; height: 28px; flex: none; }
+
+/* barre de contact mobile : toujours visible en bas de l'écran sur téléphone */
+.contactbar { display: none; }
+@media (max-width: 767px) {
+  :root { --bar: calc(72px + env(safe-area-inset-bottom)); }
+  main > .hero { --bar: calc(72px + env(safe-area-inset-bottom)); }
+  .contactbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); align-items: center;
+    height: calc(72px + env(safe-area-inset-bottom)); padding: var(--s-3) var(--gut) calc(var(--s-3) + env(safe-area-inset-bottom));
+    background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgb(0 0 0 / .06);
+  }
+  .contactbar .btn { width: 100%; height: 48px; justify-content: center; }
+  .nav:not(.is-open) .nav__actions { display: none; }
+  header.nav:not(.is-open) .nav__bar > .nav__toggle { margin-left: auto !important; }
+  footer.closing { padding-bottom: calc(var(--padb, 48px) + var(--bar)); }
+}
+/* tour 3 : téléphone, chaque section tient dans son écran */
+.legal-links > span { flex-basis: 100%; }
+@media (max-width: 639px) {
+  .contactbar .btn { padding: 0 var(--s-2); min-width: 0; font-size: 15px; }
+  #avis .review-rows > .review:nth-child(3) { display: none; }
+  #avis .quote blockquote { font-size: 20px; }
+  #agence .contact-ic { display: none; }
+  #agence .map { aspect-ratio: 4 / 3; }
+  #questions .faq__item:nth-child(n+4) { display: none; }
+  #aac .frame--photo, #unite .frame--photo { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 639px) {
+  #aac .frame--photo, #unite .frame--photo { aspect-ratio: 5 / 2; }
+  #unite p.muted, #aac .t-lead + .rows small { display: none; }
+}

@@ -79,15 +79,18 @@
       if (place.rating) document.querySelectorAll('[data-avis-note]').forEach(function (el) { el.textContent = place.rating.toFixed(1).replace('.', ',') + '/5'; });
       if (place.userRatingCount) document.querySelectorAll('[data-avis-count]').forEach(function (el) { el.textContent = place.userRatingCount; });
       if (place.googleMapsURI) document.querySelectorAll('[data-avis-all]').forEach(function (el) { el.href = place.googleMapsURI; });
-      var cartes = sec.querySelectorAll('[data-avis-list] .review');
-      (place.reviews || []).filter(function (r) { return r && r.text; }).slice(0, cartes.length).forEach(function (r, i) {
-        var c = cartes[i], txt = String(r.text);
+      var liste = (place.reviews || []).filter(function (r) { return r && r.text && (r.rating || 0) >= 4; }).map(function (r) {
+        var txt = String(r.text);
         if (txt.length > 280) txt = txt.slice(0, 277).replace(/\s+\S*$/, '') + '…';
-        c.querySelector('.review__name').textContent = court(r.authorAttribution && r.authorAttribution.displayName);
-        var st = c.querySelector('.stars');
-        st.textContent = etoiles(r.rating); st.setAttribute('aria-label', (r.rating || 0) + ' étoiles sur 5');
-        c.querySelector('p').textContent = '« ' + txt + ' »';
-        c.querySelector('.review__meta').textContent = 'Avis Google' + (r.relativePublishTimeDescription ? ', ' + r.relativePublishTimeDescription : '');
+        return { nom: court(r.authorAttribution && r.authorAttribution.displayName), note: r.rating, txt: txt };
+      });
+      var q = sec.querySelector('.quote');
+      if (q && liste.length) { var r0 = liste.shift(); q.querySelector('blockquote').textContent = '« ' + r0.txt + ' »'; q.querySelector('figcaption').textContent = r0.nom + ', avis Google'; }
+      sec.querySelectorAll('[data-avis-list] .review').forEach(function (c, i) {
+        var r = liste[i]; if (!r) return;
+        c.querySelector('.review__name').textContent = r.nom;
+        var st = c.querySelector('.stars'); st.textContent = etoiles(r.note); st.setAttribute('aria-label', (r.note || 0) + ' étoiles sur 5');
+        c.querySelector('p').textContent = '« ' + r.txt + ' »';
       });
     }).catch(function () { /* en cas d'échec, les avis écrits dans la page restent */ });
   }
