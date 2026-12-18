@@ -268,7 +268,7 @@
         </div>
         <div class="card span-6 start-7">
           <p class="t-card">Être rappelé</p>
-          <form class="form" action="mailto:blr@automaestra.fr?subject=Demande%20de%20rappel" method="post" enctype="text/plain" data-endpoint="" data-fix="{n} champ(s) à corriger." novalidate>
+          <form data-clarity-mask="true" class="form" action="mailto:blr@automaestra.fr?subject=Demande%20de%20rappel" method="post" enctype="text/plain" data-endpoint="" data-fix="{n} champ(s) à corriger." novalidate>
           <div class="field"><label for="f-name">Prénom</label>
             <input id="f-name" name="prenom" type="text" autocomplete="given-name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Écrivez votre prénom.</p></div>
@@ -312,7 +312,7 @@
         </ul></div>
       </div>
       <div class="footer__legal">
-        <p class="legal-links"><span>&copy; 2026 Auto Maestra</span><a href="tarifs.html">Tarifs</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a></p>
+        <p class="legal-links"><span>&copy; 2026 Auto Maestra</span><a href="tarifs.html">Tarifs</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a><a href="confidentialite.html#cookies" data-cookies>Gérer les cookies</a></p>
       </div>
     </div>
   </div>
@@ -327,5 +327,6 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script src="js/site.js" defer></script>
+<script src="js/consent.js" defer></script>
 </body>
 </html>
