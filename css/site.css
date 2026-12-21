@@ -180,3 +180,28 @@
 /* fermeture : plus feutrée (le footer ground-inverse donne vert nuit) */
 .closing.ground-inverse .close--form .card { background: var(--p-bg); color: var(--p-ink); }
 .closing.ground-inverse a:hover { color: var(--p-inv-accent); }
+
+/* Méthode : 3 piliers éditoriaux */
+.pillars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7); }
+.pillar { display: grid; gap: var(--s-3); padding-top: var(--s-6); border-top: 1px solid var(--line-strong); }
+.pillar__num { font: 500 var(--t-label)/1 var(--font-text); letter-spacing: .14em; color: var(--accent); }
+.pillar h3 { font-family: "Fraunces", serif; font-weight: 500; font-size: clamp(22px, 1.8vw, 30px); line-height: 1.15; letter-spacing: -0.02em; margin: 0; color: var(--ink); }
+.pillar p { color: var(--muted); margin: 0; }
+@media (max-width: 1023px) { .pillars { grid-template-columns: 1fr; gap: var(--s-6); } }
+
+.cta-row { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); align-items: center; margin-top: var(--s-4); }
+.cta-note { color: var(--muted); font-size: var(--t-small); }
+
+/* Centres d'examen : panneau directionnel SVG */
+#centres .grid { grid-template-columns: 5fr 1fr 6fr; align-items: start; gap: var(--s-7); }
+.signpost { padding: var(--s-5); background: var(--surface); border-radius: var(--r-md); }
+.signpost svg { display: block; max-width: 420px; margin: 0 auto; }
+@media (max-width: 1023px) {
+  #centres .grid { grid-template-columns: 1fr; }
+  .signpost { max-width: 420px; margin: 0 auto; }
+  #centres .span-5, #centres .span-6, #centres .start-7 { grid-column: 1 / -1 !important; }
+}
+
+/* Lien éditorial plus marqué sur fond crème */
+.link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.link:hover { text-decoration-thickness: 2px; }
