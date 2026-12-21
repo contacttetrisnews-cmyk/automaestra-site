@@ -436,3 +436,93 @@
 @keyframes faq-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 
 #questions .btn { margin-top: 20px; }
+
+/* Fix footer : l'adresse est en taille H2 par défaut (template "footer--visit" du kit),
+   ce qui écrase les checks du CTA juste au-dessus. On la rétablit à une taille lisible. */
+.footer.closing .footer__address {
+  font: 500 15px/1.5 var(--font-text);
+  letter-spacing: 0;
+  color: var(--p-inv-ink);
+}
+.footer.closing .closing__links { padding-top: var(--s-7); margin-top: var(--s-6); border-top: 1px solid color-mix(in oklab, var(--p-inv-ink) 15%, transparent); gap: var(--s-6); }
+.footer.closing .closing__links > .grid { row-gap: var(--s-5); }
+.footer.closing .footer__col h3 { color: var(--p-inv-muted); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; font-family: "Onest", sans-serif; }
+.footer.closing .closing__links p { color: var(--p-inv-muted); font-size: 14px; }
+.footer.closing .footer__legal { margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid color-mix(in oklab, var(--p-inv-ink) 10%, transparent); }
+.footer.closing .legal-links { color: var(--p-inv-muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 14px 20px; }
+.footer.closing .legal-links a { color: var(--p-inv-muted); text-decoration: underline; text-underline-offset: 3px; }
+.footer.closing .legal-links a:hover { color: var(--p-inv-accent); }
+
+/* Mobile : s'assurer que les 3 blocs du footer passent bien en 1 colonne */
+@media (max-width: 767px) {
+  .footer.closing .closing__links > .grid { grid-template-columns: 1fr; }
+  .footer.closing .closing__links .span-6, .footer.closing .closing__links .span-3, .footer.closing .closing__links .start-7, .footer.closing .closing__links .start-10 { grid-column: 1 !important; }
+  .footer.closing .footer__address { font-size: 15px; }
+}
+
+/* Fix overflow : la grid "closing" du kit force row 1 à minmax(0,1fr),
+   mais notre CTA + formulaire est plus grand → le contenu déborde sur
+   la row 2 (les colonnes de liens). On neutralise la grid et on
+   empile simplement les deux blocs. */
+.footer.closing > .wrap { display: flex !important; flex-direction: column; row-gap: var(--s-7) !important; grid-template-rows: none !important; }
+.footer.closing { min-height: 0 !important; }
+
+/* Fix définitif du footer : 2 colonnes égales (Contact + Suivre),
+   plus une ligne legal en dessous. On verrouille la grid du closing__links. */
+.footer.closing .closing__links .grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: var(--s-7); }
+.footer.closing .closing__links .footer__col { grid-column: auto !important; }
+.footer.closing .closing__links ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.footer.closing .closing__links ul a { color: var(--p-inv-ink); opacity: 0.9; text-decoration: none; font-size: 14px; }
+.footer.closing .closing__links ul a:hover { color: var(--p-inv-accent); opacity: 1; }
+@media (max-width: 767px) {
+  .footer.closing .closing__links .grid { grid-template-columns: 1fr !important; gap: var(--s-5); }
+}
+
+/* ===== Footer-end : structure simple, pas de grille du kit ===== */
+.footer-end { background: var(--p-inv-bg); color: var(--p-inv-ink); padding: 80px 0 32px; }
+.footer-end__wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; flex-direction: column; gap: 64px; }
+.footer-end h2 { color: var(--p-inv-ink); font-family: "Fraunces", serif; font-weight: 400; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; max-width: 20ch; }
+.footer-end h3 { color: var(--p-inv-muted); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-family: "Onest", sans-serif; margin: 0 0 12px; font-weight: 500; }
+.footer-end a { color: var(--p-inv-ink); opacity: 0.9; text-decoration: none; }
+.footer-end a:hover { color: var(--p-inv-accent); opacity: 1; }
+.footer-end .t-lead { color: var(--p-inv-muted); font-size: 17px; max-width: 42ch; margin: 0; }
+
+.footer-end__cta { display: grid; grid-template-columns: 5fr 6fr; gap: 48px; align-items: start; }
+.footer-end__cta-left { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.footer-end__cta-left .btn--xl { align-self: stretch; }
+.footer-end__cta-right { background: var(--p-bg); color: var(--p-ink); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.footer-end__cta-right .t-card { margin: 0 0 4px; font-family: "Fraunces", serif; font-size: 19px; color: var(--p-ink); }
+.footer-end__cta-right .field { display: flex; flex-direction: column; gap: 6px; }
+.footer-end__cta-right .field label { font-size: 13px; color: var(--p-muted); }
+.footer-end__cta-right input, .footer-end__cta-right select { padding: 10px 12px; border: 1px solid color-mix(in oklab, var(--p-ink) 15%, transparent); border-radius: 10px; font: inherit; background: var(--p-bg); color: var(--p-ink); }
+.footer-end__cta-right .check { flex-direction: row; align-items: flex-start; gap: 8px; }
+.footer-end__cta-right .check input { margin-top: 4px; }
+.footer-end__cta-right .check label { font-size: 13px; }
+.footer-end__cta-right button { margin-top: 4px; align-self: flex-start; }
+
+.cta-sub { color: var(--p-inv-muted); font-size: 14px; margin: 0; }
+.link--inv { color: var(--p-inv-accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.trust-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.trust-list li { position: relative; padding-left: 26px; font-size: 15px; color: var(--p-inv-ink); line-height: 1.4; }
+.trust-list li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; background: var(--p-inv-accent); color: var(--p-inv-bg); border-radius: 50%; font-size: 11px; font-weight: 700; }
+
+.footer-end__links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-top: 48px; border-top: 1px solid color-mix(in oklab, var(--p-inv-ink) 15%, transparent); }
+.footer-end__col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.footer-end__col ul li { font-size: 14px; color: var(--p-inv-ink); }
+
+.footer-end__legal { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 24px; border-top: 1px solid color-mix(in oklab, var(--p-inv-ink) 10%, transparent); font-size: 13px; color: var(--p-inv-muted); flex-wrap: wrap; }
+.footer-end__legal nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.footer-end__legal nav a { color: var(--p-inv-muted); text-decoration: underline; text-underline-offset: 3px; }
+.footer-end__legal nav a:hover { color: var(--p-inv-accent); }
+.footer-end__legal p { margin: 0; }
+
+@media (max-width: 1023px) {
+  .footer-end__cta { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 767px) {
+  .footer-end { padding: 60px 0 100px; }
+  .footer-end__wrap { gap: 40px; }
+  .footer-end__links { grid-template-columns: 1fr; gap: 24px; }
+  .footer-end__legal { flex-direction: column; align-items: flex-start; }
+}
