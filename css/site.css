@@ -1,4 +1,4 @@
-/* Auto Maestra : styles de page, partagés par l'accueil et les tarifs (au-dessus du design system) */
+/* Maestra : styles de page, partagés par l'accueil et les tarifs (au-dessus du design system) */
 .nav__logo img { display: block; width: 40px; height: 40px; border-radius: var(--r-sm); }
 .hero__lead b, .hero-facts b { font-weight: 500; color: var(--ink); }
 

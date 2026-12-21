@@ -1,4 +1,4 @@
-/* Auto Maestra : petits scripts de la page.
+/* Maestra : petits scripts de la page.
    1. "Ouvert / fermé" en heure de Paris, d'après les horaires de l'agence.
    2. Carte Google Maps chargée seulement au clic (pas de cookie Google avant le clic).
    3. Avis Google automatiques : remplissez data-google-key (clé API Google Maps, restreinte au domaine du site,

@@ -1,4 +1,4 @@
-/* Auto Maestra : consentement aux cookies et Microsoft Clarity.
+/* Maestra : consentement aux cookies et Microsoft Clarity.
    Clarity n'est chargé qu'après « Accepter ». Le choix est gardé 6 mois, puis redemandé.
    Tout élément [data-cookies] rouvre le bandeau pour changer d'avis. */
 (function () {
