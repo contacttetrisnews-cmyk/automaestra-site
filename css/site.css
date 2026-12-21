@@ -311,3 +311,75 @@
 @media (max-width: 767px) {
   .ambiance { display: none; }
 }
+
+/* ===== Hero éditorial (inspiré de felipemenezes098/hero-05 sur 21st) ===== */
+.hero--editorial .hero__wrap { padding-top: 40px; padding-bottom: 40px; }
+.hero__editorial-grid {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; width: 100%; align-items: end;
+}
+.hero__tagline { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 12px; align-self: end; padding-bottom: 8px; }
+.hero__tagline .hero__kicker { margin: 0; }
+.hero__tag-note { font-family: "Onest", sans-serif; font-size: 13px; line-height: 1.55; color: var(--muted); max-width: 32ch; margin: 0; }
+.hero__content { grid-column: 6 / span 7; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.hero__content h1 { font-family: "Fraunces", serif; font-weight: 400; font-size: clamp(42px, 5.4vw, 80px); line-height: 1.02; letter-spacing: -0.03em; margin: 0; color: var(--ink); text-wrap: balance; }
+.hero__content .hero__lead { font-size: clamp(16px, 1.1vw, 18px); line-height: 1.55; max-width: 56ch; margin: 0; color: var(--ink); }
+.hero__content .hero-facts { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+
+/* Bouton lien discret pour le CTA secondaire façon éditorial */
+.btn--link { background: transparent; border: none; color: var(--ink); padding: 14px 4px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.btn--link:hover { color: var(--accent); text-decoration-thickness: 2px; }
+
+@media (max-width: 1023px) {
+  .hero__editorial-grid { grid-template-columns: 1fr; align-items: start; gap: 20px; }
+  .hero__tagline { grid-column: 1; padding-bottom: 0; }
+  .hero__content { grid-column: 1; }
+}
+@media (max-width: 767px) {
+  .hero--editorial .hero__wrap { padding-top: 24px; padding-bottom: 24px; }
+  .hero__content h1 { font-size: clamp(32px, 7.5vw, 44px); line-height: 1.05; }
+  .hero__content .btn-row { flex-direction: column; align-items: stretch; width: 100%; }
+  .hero__content .btn { width: 100%; justify-content: center; }
+  .hero__tag-note { display: none; }
+}
+
+/* ===== Tarifs (inspiré de ln-dev7/pricing-16 sur 21st) ===== */
+.section-head--centered { max-width: 640px; margin: 0 auto 48px; text-align: center; }
+.section-head--centered .kicker { display: inline-block; }
+.plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 920px; margin: 0 auto; }
+@media (max-width: 767px) { .plan-grid { grid-template-columns: 1fr; gap: 16px; } }
+
+.plan {
+  position: relative; display: flex; flex-direction: column; gap: 28px;
+  padding: 28px; background: var(--bg); border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  border-radius: 18px;
+}
+.plan.plan--alt { background: color-mix(in oklab, var(--bg) 92%, var(--surface) 8%); }
+.plan:not(.plan--alt) { border-color: color-mix(in oklab, var(--ink) 28%, transparent); box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 10%, transparent) inset, 0 20px 40px -20px color-mix(in oklab, var(--ink) 20%, transparent); }
+
+.plan__badge {
+  position: absolute; top: -14px; left: 28px;
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--ink); color: var(--bg);
+  padding: 6px 12px; border-radius: 999px;
+  font-family: "Onest", sans-serif; font-size: 11px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+}
+
+.plan__head h3 { font-family: "Fraunces", serif; font-weight: 500; font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 6px; color: var(--ink); }
+.plan__head p { font-size: 14px; line-height: 1.5; color: var(--muted); margin: 0; }
+
+.plan__price {
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 20px 0; border-top: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); border-bottom: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+}
+.plan__price-amount { font-family: "Fraunces", serif; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.plan__price-cadence { font-family: "Onest", sans-serif; font-size: 13px; color: var(--muted); }
+
+.plan__features { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.plan__features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.ic-check { width: 18px; height: 18px; flex: 0 0 18px; margin-top: 2px; color: var(--accent); }
+
+.plan .btn { width: 100%; justify-content: center; margin-top: auto; }
+
+/* Masquer l'ancienne grille de cartes pour éviter un doublon de style */
+#forfait .grid.plans, #forfait .frame--photo, #forfait .card--plan { display: none; }
