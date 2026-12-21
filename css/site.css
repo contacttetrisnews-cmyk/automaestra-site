@@ -205,3 +205,24 @@
 /* Lien éditorial plus marqué sur fond crème */
 .link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .link:hover { text-decoration-thickness: 2px; }
+
+/* Carte animée des centres : un cadre crème qui respire */
+.map-centres { padding: var(--s-5); background: var(--surface); border-radius: var(--r-md); overflow: hidden; }
+.map-centres svg { display: block; width: 100%; height: auto; max-width: 540px; margin: 0 auto; }
+@media (prefers-reduced-motion: reduce) {
+  .map-centres svg animateMotion, .map-centres svg animate { display: none !important; }
+  .map-centres svg use[href="#car-icon"] { display: none; }
+}
+@media (max-width: 1023px) { .map-centres { max-width: 540px; margin: 0 auto; } }
+
+/* Centres : grille dédiée pour que la carte respire */
+#centres .grid { display: grid; grid-template-columns: 6fr 5fr; gap: var(--s-7); align-items: start; }
+#centres .map-centres { grid-column: 1; }
+#centres .span-6.start-7 { grid-column: 2; }
+.map-centres { padding: var(--s-5); background: var(--surface); border-radius: var(--r-md); overflow: hidden; }
+.map-centres svg { display: block; width: 100%; height: auto; max-width: none; }
+@media (max-width: 1023px) {
+  #centres .grid { grid-template-columns: 1fr; }
+  #centres .map-centres, #centres .span-6.start-7 { grid-column: 1; }
+  .map-centres { max-width: 580px; margin: 0 auto; }
+}
