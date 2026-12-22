@@ -1,0 +1,13 @@
+{
+  "name": "automaestra-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site vitrine Maestra — auto-école à Bourg-la-Reine",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "nodemailer": "^7.0.3"
+  }
+}

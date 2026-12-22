@@ -526,3 +526,9 @@
   .footer-end__links { grid-template-columns: 1fr; gap: 24px; }
   .footer-end__legal { flex-direction: column; align-items: flex-start; }
 }
+
+/* Formulaire de rappel : honeypot caché, message de statut */
+.field.honeypot { position: absolute; left: -9999px; height: 0; width: 0; overflow: hidden; }
+.form-status { margin: 10px 0 0; font-size: 14px; min-height: 1.4em; }
+.form-status[data-type="ok"] { color: #146c43; font-weight: 500; }
+.form-status[data-type="err"] { color: #b42318; font-weight: 500; }

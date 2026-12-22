@@ -468,7 +468,7 @@
 
       <div class="footer-end__cta-right">
         <p class="t-card">Préférez un formulaire ? Laissez votre numéro, nous vous rappelons</p>
-        <form data-clarity-mask="true" class="form" action="mailto:blr@automaestra.fr?subject=Demande%20de%20rappel" method="post" enctype="text/plain" novalidate>
+        <form data-rappel data-clarity-mask="true" class="form" action="/api/contact" method="post" novalidate>
           <div class="field"><label for="f-name">Prénom</label><input id="f-name" name="prenom" type="text" autocomplete="given-name" required></div>
           <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" required></div>
           <div class="field"><label for="f-permis">Formule</label>
@@ -485,7 +485,10 @@
             <input id="f-ok" name="consentement" type="checkbox" value="oui" required>
             <label for="f-ok">J'accepte que ces données servent à me recontacter. <a href="confidentialite.html">Confidentialité</a></label>
           </div>
+          <!-- pot de miel anti-spam : laissez ce champ vide -->
+          <div class="field honeypot" aria-hidden="true"><label for="f-site">Site web</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
           <button class="btn btn--secondary" type="submit">Être rappelé par téléphone</button>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
@@ -542,6 +545,7 @@
 <script type="module" src="assets/layout/layout.js"></script>
 <script src="js/site.js" defer></script>
 <script src="js/track.js" defer></script>
+<script src="js/form.js" defer></script>
 <script src="js/consent.js" defer></script>
 </body>
 </html>
