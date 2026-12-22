@@ -1,9 +1,10 @@
-/* Maestra : consentement aux cookies et Microsoft Clarity.
-   Clarity n'est chargé qu'après « Accepter ». Le choix est gardé 6 mois, puis redemandé.
+/* Maestra : consentement aux cookies — Microsoft Clarity + Google Tag Manager.
+   Rien n'est chargé tant que l'élève n'a pas cliqué « Accepter ».
+   Le choix est gardé 6 mois, puis redemandé.
    Tout élément [data-cookies] rouvre le bandeau pour changer d'avis. */
 (function () {
   'use strict';
-  var ID = 'zut8m1evx5', CLE = 'am-cookies', DUREE = 182 * 864e5, memoire = null, charge = false;
+  var ID = 'zut8m1evx5', GTM_ID = 'GTM-5ZQG3WMV', CLE = 'am-cookies', DUREE = 182 * 864e5, memoire = null, charge = false, chargeGtm = false;
 
   function lire() {
     try {
@@ -27,12 +28,38 @@
     })(window, document, 'clarity', 'script', ID);
     window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
   }
+  function gtm() {
+    if (chargeGtm) return;
+    chargeGtm = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(s);
+    var n = document.createElement('noscript');
+    var i = document.createElement('iframe');
+    i.src = 'https://www.googletagmanager.com/ns.html?id=' + GTM_ID;
+    i.height = '0'; i.width = '0';
+    i.style.display = 'none'; i.style.visibility = 'hidden';
+    n.appendChild(i);
+    document.body.insertBefore(n, document.body.firstChild);
+  }
   function effacer() {
     var h = location.hostname.split('.');
-    ['_clck', '_clsk'].forEach(function (n) {
+    ['_clck', '_clsk', '_ga', '_gid', '_gat'].forEach(function (n) {
       var fin = n + '=; Max-Age=0; path=/';
       document.cookie = fin;
       for (var i = 0; i < h.length - 1; i++) document.cookie = fin + '; domain=.' + h.slice(i).join('.');
+    });
+    // _ga_* cookies (GA4 session/client) ont un suffixe variable
+    document.cookie.split(';').forEach(function (c) {
+      var k = c.split('=')[0].trim();
+      if (/^_ga_/.test(k)) {
+        var fin = k + '=; Max-Age=0; path=/';
+        document.cookie = fin;
+        for (var i = 0; i < h.length - 1; i++) document.cookie = fin + '; domain=.' + h.slice(i).join('.');
+      }
     });
   }
 
@@ -40,17 +67,17 @@
   function choisir(v) {
     ecrire(v);
     fermer();
-    if (v === 'oui') { clarity(); return; }
+    if (v === 'oui') { clarity(); gtm(); return; }
     if (charge) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
     effacer();
-    if (charge) location.reload(); // arrête l'enregistrement en cours
+    if (charge || chargeGtm) location.reload(); // arrête l'enregistrement en cours
   }
   function ouvrir(focus) {
     fermer();
     var b = document.createElement('section');
     b.id = 'cookies-bandeau';
     b.setAttribute('aria-label', 'Cookies');
-    b.innerHTML = '<p>Avec votre accord, Microsoft Clarity mesure l’utilisation du site (clics, défilement) pour l’améliorer. <a href="confidentialite.html#cookies">En savoir plus</a></p>' +
+    b.innerHTML = '<p>Avec votre accord, Microsoft Clarity et Google Tag Manager (Analytics) mesurent l’utilisation du site (clics, défilement, pages vues) pour l’améliorer. <a href="confidentialite.html#cookies">En savoir plus</a></p>' +
       '<div><button type="button" data-v="non">Refuser</button><button type="button" data-v="oui">Accepter</button></div>';
     b.addEventListener('click', function (e) {
       var v = e.target.getAttribute('data-v');
@@ -75,6 +102,6 @@
     if (l) { e.preventDefault(); ouvrir(true); }
   });
   var choix = lire();
-  if (choix === 'oui') clarity();
+  if (choix === 'oui') { clarity(); gtm(); }
   else if (choix !== 'non') ouvrir(false);
 })();
