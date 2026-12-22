@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://contacttetrisnews-cmyk.github.io/automaestra-site/sitemap.xml
+Sitemap: https://automaestra.fr/sitemap.xml
