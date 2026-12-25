@@ -6,7 +6,7 @@
   var form = document.querySelector('[data-parcours]');
   if (!form) return;
 
-  var etapes = form.querySelectorAll('.step');
+  var etapes = form.querySelectorAll('.m-step');
   var NB = 6; // 5 questions + résultat
   var courant = 1;
 
@@ -44,7 +44,7 @@
 
   function afficherEtape(n) {
     etapes.forEach(function (el) { el.classList.remove('is-active'); });
-    var cible = form.querySelector('.step[data-step="' + n + '"]');
+    var cible = form.querySelector('.m-step[data-step="' + n + '"]');
     if (cible) cible.classList.add('is-active');
     courant = n;
     if (current) current.textContent = n;
@@ -58,7 +58,7 @@
   }
 
   function valider(n) {
-    var etape = form.querySelector('.step[data-step="' + n + '"]');
+    var etape = form.querySelector('.m-step[data-step="' + n + '"]');
     if (!etape) return true;
     var champs = etape.querySelectorAll('input[required], select[required], textarea[required]');
     for (var i = 0; i < champs.length; i++) {
@@ -104,7 +104,7 @@
   // Soumission (étape 6)
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!valider(6)) return;
+    if (!valider(5)) return;
 
     var statut = form.querySelector('[data-form-status]');
     var bouton = form.querySelector('[data-submit]');
@@ -130,7 +130,7 @@
           // Affiche les résultats
           var pr = document.querySelector('[data-result-prenom]');
           if (pr) pr.textContent = donnees.prenom || '';
-          afficherEtape(7);
+          afficherEtape(6);
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({
             event: 'parcours_complet',
@@ -167,7 +167,7 @@
     if (e.key !== 'Enter') return;
     var tag = (e.target && e.target.tagName) || '';
     if (tag === 'TEXTAREA') return;
-    if (courant < 6) {
+    if (courant < 5) {
       e.preventDefault();
       if (!valider(courant)) return;
       afficherEtape(courant + 1);
