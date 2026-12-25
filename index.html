@@ -84,12 +84,39 @@
 
       <form class="m-hero__form" id="start-form" novalidate>
         <div class="m-hero__form-row">
-          <input id="ville" name="ville" type="text" value="Bourg-la-Reine" autocomplete="address-level2" placeholder="Votre ville" required>
+          <input id="ville" name="ville" type="text" list="villes-maestra" autocomplete="address-level2" placeholder="Votre ville ou code postal" required>
+          <datalist id="villes-maestra">
+            <option value="Bourg-la-Reine (92340)">
+            <option value="Antony (92160)">
+            <option value="Sceaux (92330)">
+            <option value="Fontenay-aux-Roses (92260)">
+            <option value="Châtenay-Malabry (92290)">
+            <option value="Clamart (92140)">
+            <option value="Bagneux (92220)">
+            <option value="Montrouge (92120)">
+            <option value="Malakoff (92240)">
+            <option value="Issy-les-Moulineaux (92130)">
+            <option value="Vanves (92170)">
+            <option value="Meudon (92190)">
+            <option value="Châtillon (92320)">
+            <option value="Cachan (94230)">
+            <option value="L'Haÿ-les-Roses (94240)">
+            <option value="Arcueil (94110)">
+            <option value="Gentilly (94250)">
+            <option value="Villejuif (94800)">
+            <option value="Fresnes (94260)">
+            <option value="Chevilly-Larue (94550)">
+            <option value="Paris 13 (75013)">
+            <option value="Paris 14 (75014)">
+            <option value="Massy (91300)">
+            <option value="Palaiseau (91120)">
+          </datalist>
         </div>
-        <div class="m-hero__form-check">
+        <div class="m-hero__form-check" data-check>
           <input id="rgpd" name="rgpd" type="checkbox" value="oui" required>
           <label for="rgpd">J'accepte que Maestra enregistre ma demande et me recontacte. <a href="confidentialite.html">Confidentialité</a>.</label>
         </div>
+        <p class="m-hero__form-error" data-check-error hidden role="alert">Merci de cocher cette case pour continuer.</p>
         <button type="submit">Trouver mon forfait <span aria-hidden="true">→</span></button>
         <p class="m-hero__form-sub">Inscription en ligne gratuite · paiement à l'agence · 5 questions, 1 minute.</p>
       </form>
@@ -134,50 +161,35 @@
     </div>
   </section>
 
-  <!-- FORFAITS -->
+  <!-- FORFAITS : une vedette, les autres sur devis -->
   <section class="m-section m-section--surface" id="forfaits" aria-labelledby="forfaits-h">
     <div class="m-wrap">
       <div class="m-section__head m-section__head--centered">
-        <span class="m-section__kicker">Forfaits</span>
-        <h2 class="m-section__h2" id="forfaits-h">Trois formules, <em>un seul prix tout compris</em></h2>
-        <p class="m-section__lead">Frais administratifs, pochette pédagogique et garantie financière inclus. Paiement en 3 fois possible à l'agence.</p>
+        <span class="m-section__kicker">En vedette</span>
+        <h2 class="m-section__h2" id="forfaits-h">Le forfait <em>Essentiel</em>, dès 899 €</h2>
+        <p class="m-section__lead">Notre point d'entrée : 14 heures de conduite en boîte automatique, tout compris, à l'agence. D'autres formules plus complètes sont disponibles sur devis — nous choisissons avec vous celle qui correspond à votre profil.</p>
       </div>
 
-      <div class="m-plans__grid">
-        <article class="m-plan">
-          <p class="m-plan__eyebrow">Essentiel</p>
-          <h3 class="m-plan__h3">14 h automatique</h3>
-          <div class="m-plan__price">
-            <span class="m-plan__amount">899 €</span>
-            <span class="m-plan__cadence">TTC · tout compris</span>
+      <article class="m-feature">
+        <div class="m-feature__media">
+          <img src="img/voiture.jpg" alt="" loading="lazy">
+        </div>
+        <div class="m-feature__body">
+          <p class="m-feature__eyebrow">Essentiel · 14 h automatique</p>
+          <div class="m-feature__price">
+            <span class="m-feature__amount">899 €</span>
+            <span class="m-feature__cadence">TTC · tout compris</span>
           </div>
-          <p class="m-plan__p">Le point d'entrée : 14 heures de conduite sur route, boîte automatique uniquement. Idéal pour une mise en route rapide.</p>
-          <a class="m-plan__cta" href="inscription.html">Choisir ce forfait <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="m-plan m-plan--featured">
-          <span class="m-plan__badge">Le plus choisi</span>
-          <p class="m-plan__eyebrow">Classique</p>
-          <h3 class="m-plan__h3">20 h manuelle</h3>
-          <div class="m-plan__price">
-            <span class="m-plan__amount">1 149 €</span>
-            <span class="m-plan__cadence">TTC · tout compris</span>
-          </div>
-          <p class="m-plan__p">16 heures sur route et 4 heures sur simulateur. Toutes les voitures, dès 17 ans — la formation la plus demandée.</p>
-          <a class="m-plan__cta" href="inscription.html">Choisir ce forfait <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="m-plan">
-          <p class="m-plan__eyebrow">Confort</p>
-          <h3 class="m-plan__h3">20 h automatique</h3>
-          <div class="m-plan__price">
-            <span class="m-plan__amount">1 349 €</span>
-            <span class="m-plan__cadence">TTC · tout compris</span>
-          </div>
-          <p class="m-plan__p">Sans embrayage, plus simple à prendre en main, parfait en ville. 16 heures sur route et 4 heures sur simulateur.</p>
-          <a class="m-plan__cta" href="inscription.html">Choisir ce forfait <span aria-hidden="true">→</span></a>
-        </article>
-      </div>
+          <ul class="m-feature__list">
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10.5l3.5 3.5L16 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>14 heures de conduite sur route</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10.5l3.5 3.5L16 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Frais administratifs et pochette pédagogique</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10.5l3.5 3.5L16 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Paiement en 3 fois possible, à l'agence</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10.5l3.5 3.5L16 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Même moniteur sur demande</li>
+          </ul>
+          <a class="m-feature__cta" href="inscription.html">Voir toutes les formules <span aria-hidden="true">→</span></a>
+          <p class="m-feature__sub">Boîte manuelle, 20 heures, conduite accompagnée — dévoilées à la fin du parcours en 1 minute.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -330,14 +342,37 @@
   (function () {
     var f = document.getElementById('start-form');
     if (!f) return;
+    var checkBox = document.getElementById('rgpd');
+    var checkWrap = document.querySelector('[data-check]');
+    var checkErr = document.querySelector('[data-check-error]');
+    var villeIn = document.getElementById('ville');
+    // Au clic sur la case, on retire l'erreur
+    checkBox.addEventListener('change', function () {
+      if (checkBox.checked) {
+        checkWrap.classList.remove('is-error');
+        if (checkErr) checkErr.hidden = true;
+      }
+    });
+    villeIn.addEventListener('input', function () { villeIn.classList.remove('is-error'); });
+
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var ville = (document.getElementById('ville').value || '').trim();
-      var rgpd = document.getElementById('rgpd').checked;
-      if (!ville) { document.getElementById('ville').focus(); return; }
-      if (!rgpd) { document.getElementById('rgpd').focus(); return; }
-      try { sessionStorage.setItem('maestra-hero', JSON.stringify({ ville: ville, rgpd: 'oui' })); } catch (e2) {}
-      if (window.dataLayer) window.dataLayer.push({ event: 'parcours_start', ville: ville });
+      var villeRaw = (villeIn.value || '').trim();
+      // Nettoie : "Bourg-la-Reine (92340)" → on garde tel quel pour le mail
+      var rgpd = checkBox.checked;
+      var ok = true;
+      if (!villeRaw) { villeIn.classList.add('is-error'); villeIn.focus(); ok = false; }
+      if (!rgpd) {
+        checkWrap.classList.add('is-error');
+        if (checkErr) checkErr.hidden = false;
+        // Secoue la carte
+        checkWrap.classList.remove('is-shake'); void checkWrap.offsetWidth; checkWrap.classList.add('is-shake');
+        if (ok) checkBox.focus();
+        ok = false;
+      }
+      if (!ok) return;
+      try { sessionStorage.setItem('maestra-hero', JSON.stringify({ ville: villeRaw, rgpd: 'oui' })); } catch (e2) {}
+      if (window.dataLayer) window.dataLayer.push({ event: 'parcours_start', ville: villeRaw });
       window.location.href = 'inscription.html';
     });
   })();
