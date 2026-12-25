@@ -74,7 +74,7 @@ export default async function handler(req, res) {
   const experience = propre(corps.experience, 20);
   const rgpd = corps.rgpd === 'oui' || corps.rgpd === true || corps.rgpd === 'on';
 
-  if (!prenom || !telephone || !rgpd || !ville || !source) {
+  if (!prenom || !telephone || !rgpd || !source) {
     return res.status(400).json({ ok: false, erreur: 'champs' });
   }
 

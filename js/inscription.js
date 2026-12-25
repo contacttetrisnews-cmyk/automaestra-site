@@ -7,13 +7,24 @@
   if (!form) return;
 
   var etapes = form.querySelectorAll('.step');
-  var NB = 7; // 6 étapes + résultat
+  var NB = 6; // 5 questions + résultat
   var courant = 1;
 
   var barre = document.querySelector('[data-progress-bar]');
   var current = document.querySelector('[data-step-current]');
   var nom = document.querySelector('[data-step-name]');
-  var noms = ['Ville', 'Coordonnées', 'Votre code', 'Votre NEPH', 'Mois visé', 'Expérience', 'Vos forfaits'];
+  var noms = ['Vos coordonnées', 'Votre code', 'Votre NEPH', 'Mois visé', 'Expérience', 'Vos forfaits'];
+
+  // Lit ville / rgpd passés par le hero de l'accueil (sessionStorage), sinon garde les valeurs par défaut
+  try {
+    var pre = JSON.parse(sessionStorage.getItem('maestra-hero') || 'null');
+    if (pre && pre.ville) {
+      var vIn = document.getElementById('ville');
+      if (vIn) vIn.value = pre.ville;
+      var nAff = document.querySelector('[data-ville-nom]');
+      if (nAff) nAff.textContent = pre.ville;
+    }
+  } catch (e) {}
 
   // Remplit le select "mois visé" avec les 12 prochains mois
   (function moisCible() {

@@ -120,22 +120,80 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--clean" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--search" data-enter aria-labelledby="hero-h">
     <div class="wrap hero__wrap">
-      <div class="hero__clean-grid">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Auto-école à Bourg-la-Reine</p>
-        <h1 id="hero-h">Votre permis B à Bourg-la-Reine, <span class="hero__accent">forfaits dès 500 €</span></h1>
-        <p class="hero__lead">Répondez à 6 questions en 1 minute : on vous rappelle avec le forfait qui correspond à votre profil. Simple, sans engagement, pas de paiement en ligne.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary btn--xl" href="inscription.html">Faire mon devis en 1 minute <span aria-hidden="true">→</span></a>
-          <a class="btn btn--link" href="tel:+33186047833">ou appelez l'agence : <b>01 86 04 78 33</b></a>
-        </div>
-        <ul class="hero-trust">
-          <li><b>5,0/5</b> <span class="stars" aria-hidden="true">★★★★★</span> sur Google · <span data-avis-count>23</span> avis</li>
-          <li>Agrément E2609200070 · 48 rue Pierre Loti</li>
-          <li>Paiement en 3 fois possible</li>
-        </ul>
+      <div class="hero__search-grid">
+        <p class="hero__kicker"><span class="stars" aria-hidden="true">★★★★★</span> <b>5,0/5</b> · <span data-avis-count>23</span> avis vérifiés</p>
+        <h1 id="hero-h">Ton permis B à <span class="hero__accent">Bourg-la-Reine</span>, forfaits dès 500 €</h1>
+        <p class="hero__lead">Trouve une formation adaptée à ton profil, dans ta ville. Présentation à l'examen sous 14 jours selon ton éligibilité et les disponibilités de l'agence.</p>
+
+        <form class="hero-search" id="start-form" novalidate>
+          <div class="hero-search__field">
+            <label for="ville">Dans quelle ville habitez-vous ?</label>
+            <input id="ville" name="ville" type="text" value="Bourg-la-Reine" autocomplete="address-level2" required>
+          </div>
+          <div class="hero-search__check">
+            <input id="rgpd" name="rgpd" type="checkbox" value="oui" required>
+            <label for="rgpd">J'accepte que Maestra enregistre ma demande et me recontacte pour chercher un forfait. <a href="confidentialite.html">Confidentialité</a>. Aucun consentement publicitaire n'est requis.</label>
+          </div>
+          <button type="submit" class="btn btn--primary btn--xl">Trouver mon forfait <span aria-hidden="true">→</span></button>
+          <p class="hero-search__sub">Inscription en ligne gratuite · paiement à l'agence · 6 questions, 1 minute.</p>
+        </form>
       </div>
+    </div>
+  </section>
+
+  <section class="section steps3" aria-labelledby="steps3-h">
+    <div class="wrap">
+      <div class="section-head section-head--centered">
+        <span class="kicker">Comment ça marche</span>
+        <h2 id="steps3-h">Ville → profil → forfaits adaptés</h2>
+        <p class="t-lead">Trois minutes de votre temps, un forfait clair, un rappel d'un vrai moniteur de l'agence.</p>
+      </div>
+      <ol class="steps3__list">
+        <li>
+          <span class="steps3__num" aria-hidden="true">1</span>
+          <h3>Votre ville</h3>
+          <p>Vous nous dites où vous habitez — Bourg-la-Reine, Antony, Sceaux, Fontenay, Cachan… — pour qu'on cale le planning au bon endroit.</p>
+        </li>
+        <li>
+          <span class="steps3__num" aria-hidden="true">2</span>
+          <h3>Votre profil</h3>
+          <p>Code obtenu ou non, NEPH, mois cible, expérience de conduite. Six questions courtes, une minute en tout.</p>
+        </li>
+        <li>
+          <span class="steps3__num" aria-hidden="true">3</span>
+          <h3>Vos forfaits</h3>
+          <p>Vous voyez les formules adaptées à votre profil (500 € pour le code seul, 899 € automatique 14 h, 1 149 € manuelle 20 h, 1 349 € automatique 20 h) et on vous rappelle.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section promise" aria-labelledby="promise-h">
+    <div class="wrap promise__wrap">
+      <div class="promise__text">
+        <span class="kicker">Votre permis</span>
+        <h2 id="promise-h">À partir de <span class="hero__accent">500 €</span>, sans engagement en ligne</h2>
+        <p class="t-lead">Vous choisissez votre forfait après le rappel, vous signez à l'agence rue Pierre Loti, et vous payez en une ou trois fois. Aucune carte bancaire demandée sur le site.</p>
+        <ul class="promise__points">
+          <li><svg class="ic-check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Inscription en ligne <b>gratuite</b></li>
+          <li><svg class="ic-check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Paiement à l'auto-école, en <b>3 fois</b> possible</li>
+          <li><svg class="ic-check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Présentation à l'examen sous <b>14 jours</b> selon éligibilité</li>
+          <li><svg class="ic-check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Même moniteur de bout en bout, sur demande</li>
+        </ul>
+        <a class="btn btn--primary" href="#start-form">Découvrir mes forfaits <span aria-hidden="true">→</span></a>
+      </div>
+      <aside class="promise__card" aria-label="Agence Maestra">
+        <p class="promise__card-kicker">L'agence</p>
+        <p class="promise__card-h">Maestra, 48 rue Pierre Loti</p>
+        <p class="promise__card-body">92340 Bourg-la-Reine — à 3 min à pied du RER B. Agrément préfectoral E2609200070. Ouvert du mardi au samedi, 11 h – 20 h.</p>
+        <ul class="promise__contact">
+          <li><a href="tel:+33186047833">01 86 04 78 33</a></li>
+          <li><a href="https://wa.me/33759665212?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20le%20permis%20B." rel="noopener">WhatsApp : 07 59 66 52 12</a></li>
+          <li><a href="mailto:blr@automaestra.fr">blr@automaestra.fr</a></li>
+        </ul>
+      </aside>
     </div>
   </section>
 
@@ -149,23 +207,7 @@
     </figure>
   </div>
 </section>
-  <section class="section section--teaser" aria-labelledby="teaser-h">
-    <div class="wrap">
-      <div class="teaser">
-        <div class="teaser__text">
-          <span class="kicker">Forfaits</span>
-          <h2 id="teaser-h">Un forfait adapté à votre niveau, dès 500 €</h2>
-          <p class="t-lead">Le bon prix dépend de votre situation : code déjà passé, NEPH, expérience, mois visé. Dites-nous en 1 minute où vous en êtes, on vous rappelle avec le détail.</p>
-        </div>
-        <div class="teaser__action">
-          <a class="btn btn--primary btn--xl" href="inscription.html">Faire mon devis en 1 minute <span aria-hidden="true">→</span></a>
-          <p class="teaser__sub">6 questions · sans engagement</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- avis Google réels fournis par le client ; js/site.js les remplace par les avis du moment
+<!-- avis Google réels fournis par le client ; js/site.js les remplace par les avis du moment
        dès que data-google-key et data-place-id sont remplis -->
   
 
@@ -487,5 +529,22 @@
 <script src="js/track.js" defer></script>
 <script src="js/form.js" defer></script>
 <script src="js/consent.js" defer></script>
+<script>
+  // Capture ville + consentement RGPD dans le hero, puis redirige vers /inscription.html
+  (function () {
+    var f = document.getElementById('start-form');
+    if (!f) return;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ville = (document.getElementById('ville').value || '').trim();
+      var rgpd = document.getElementById('rgpd').checked;
+      if (!ville) { document.getElementById('ville').focus(); return; }
+      if (!rgpd) { document.getElementById('rgpd').focus(); return; }
+      try { sessionStorage.setItem('maestra-hero', JSON.stringify({ ville: ville, rgpd: 'oui' })); } catch (e2) {}
+      if (window.dataLayer) window.dataLayer.push({ event: 'parcours_start', ville: ville });
+      window.location.href = 'inscription.html';
+    });
+  })();
+</script>
 </body>
 </html>

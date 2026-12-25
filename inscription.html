@@ -29,50 +29,23 @@
 <main id="q" class="ins-main">
   <div class="ins-wrap">
 
-    <div class="ins-progress" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" data-progress>
+    <div class="ins-progress" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" data-progress>
       <div class="ins-progress__bar"><span data-progress-bar></span></div>
-      <p class="ins-progress__label"><span data-step-current>1</span> sur 7 · <span data-step-name>D'où venez-vous ?</span></p>
+      <p class="ins-progress__label"><span data-step-current>1</span> sur 6 · <span data-step-name>Vos coordonnées</span></p>
     </div>
+
+    <p class="ins-ville" data-ville-affiche>Votre recherche : <b data-ville-nom>Bourg-la-Reine</b> · <a href="index.html#start-form">modifier</a></p>
 
     <form id="parcours" data-parcours novalidate>
 
-      <!-- Étape 1 : source + consentement -->
-      <section class="step is-active" data-step="1" aria-label="Étape 1 sur 7 : d'où venez-vous ?">
-        <h1>D'où venez-vous ?</h1>
-        <p class="step__lead">Dites-nous dans quelle ville vous avez vu notre annonce — ça nous aide à mieux vous orienter.</p>
+      <!-- Valeurs captées par le hero de l'accueil -->
+      <input type="hidden" name="ville" id="ville" value="Bourg-la-Reine">
+      <input type="hidden" name="rgpd" id="rgpd" value="oui">
 
-        <div class="field">
-          <label for="ville">Votre ville</label>
-          <input id="ville" name="ville" type="text" autocomplete="address-level2" placeholder="Bourg-la-Reine, Antony, Sceaux…" required>
-        </div>
-
-        <div class="field">
-          <label for="source">Où avez-vous vu notre annonce ?</label>
-          <select id="source" name="source" required>
-            <option value="">Choisissez…</option>
-            <option>Instagram</option>
-            <option>TikTok</option>
-            <option>Google / Recherche</option>
-            <option>Bouche à oreille</option>
-            <option>En passant devant l'agence</option>
-            <option>Autre</option>
-          </select>
-        </div>
-
-        <div class="field check">
-          <input id="rgpd" name="rgpd" type="checkbox" value="oui" required>
-          <label for="rgpd">J'accepte que mes réponses soient traitées par Maestra pour me recontacter. <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a>.</label>
-        </div>
-
-        <div class="step__nav">
-          <button type="button" class="btn btn--primary" data-next>Suivant <span aria-hidden="true">→</span></button>
-        </div>
-      </section>
-
-      <!-- Étape 2 : coordonnées -->
-      <section class="step" data-step="2" aria-label="Étape 2 sur 7 : vos coordonnées">
+      <!-- Étape 1 : coordonnées + source -->
+      <section class="step is-active" data-step="1" aria-label="Étape 1 sur 6 : vos coordonnées">
         <h1>Vos coordonnées</h1>
-        <p class="step__lead">Juste de quoi vous rappeler quand vous aurez terminé.</p>
+        <p class="step__lead">Juste de quoi vous rappeler quand vous aurez terminé — un moniteur de l'agence, du mardi au samedi.</p>
 
         <div class="field">
           <label for="prenom">Prénom</label>
@@ -89,14 +62,26 @@
           <input id="email" name="email" type="email" autocomplete="email">
         </div>
 
+        <div class="field">
+          <label for="source">Comment avez-vous connu Maestra ?</label>
+          <select id="source" name="source" required>
+            <option value="">Choisissez…</option>
+            <option>Instagram</option>
+            <option>TikTok</option>
+            <option>Google / Recherche</option>
+            <option>Bouche à oreille</option>
+            <option>En passant devant l'agence</option>
+            <option>Autre</option>
+          </select>
+        </div>
+
         <div class="step__nav">
-          <button type="button" class="btn btn--link" data-prev>← Précédent</button>
           <button type="button" class="btn btn--primary" data-next>Suivant <span aria-hidden="true">→</span></button>
         </div>
       </section>
 
       <!-- Étape 3 : code -->
-      <section class="step" data-step="3" aria-label="Étape 3 sur 7 : votre code">
+      <section class="step" data-step="2" aria-label="Étape 2 sur 6 : votre code">
         <h1>Avez-vous déjà obtenu votre code ?</h1>
         <p class="step__lead">Le code (ETG) est la première étape avant la conduite.</p>
 
@@ -113,7 +98,7 @@
       </section>
 
       <!-- Étape 4 : NEPH -->
-      <section class="step" data-step="4" aria-label="Étape 4 sur 7 : NEPH">
+      <section class="step" data-step="3" aria-label="Étape 3 sur 6 : NEPH">
         <h1>Avez-vous un numéro NEPH ?</h1>
         <p class="step__lead">Le NEPH est le numéro d'enregistrement préfectoral. Si vous ne savez pas ce que c'est, c'est que vous ne l'avez pas — on s'en occupe.</p>
 
@@ -130,7 +115,7 @@
       </section>
 
       <!-- Étape 5 : mois cible -->
-      <section class="step" data-step="5" aria-label="Étape 5 sur 7 : objectif permis">
+      <section class="step" data-step="4" aria-label="Étape 4 sur 6 : objectif permis">
         <h1>Pour quand voulez-vous votre permis ?</h1>
         <p class="step__lead">Un mois cible nous aide à caler le planning — rien n'est figé.</p>
 
@@ -148,7 +133,7 @@
       </section>
 
       <!-- Étape 6 : expérience -->
-      <section class="step" data-step="6" aria-label="Étape 6 sur 7 : expérience de conduite">
+      <section class="step" data-step="5" aria-label="Étape 5 sur 6 : expérience de conduite">
         <h1>Avez-vous déjà conduit une voiture ?</h1>
         <p class="step__lead">On adapte l'évaluation et le nombre d'heures à votre niveau.</p>
 
@@ -169,7 +154,7 @@
       </section>
 
       <!-- Étape 7 : résultats -->
-      <section class="step" data-step="7" aria-label="Étape 7 : vos forfaits recommandés">
+      <section class="step" data-step="6" aria-label="Étape 6 : vos forfaits recommandés">
         <div class="result-head">
           <span class="result-head__kicker">C'est enregistré ✓</span>
           <h1>Merci <span data-result-prenom>,</span> voici vos forfaits</h1>
