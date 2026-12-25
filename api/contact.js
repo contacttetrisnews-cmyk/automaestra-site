@@ -1,77 +1,114 @@
 // Vercel Serverless Function : reçoit le formulaire de rappel et l'envoie
-// par e-mail via le SMTP IONOS. Variables d'environnement requises :
-//   SMTP_HOST=smtp.ionos.fr
-//   SMTP_PORT=465
+// par e-mail via le SMTP IONOS.
+//
+// Variables d'environnement requises (Vercel → Settings → Environment Variables) :
+//   SMTP_HOST=smtp.ionos.fr      (ou smtp.ionos.com selon le domaine)
+//   SMTP_PORT=465                (465 = SSL, 587 = STARTTLS)
 //   SMTP_USER=blr@automaestra.fr
-//   SMTP_PASS=••••••••
-//   SMTP_FROM=blr@automaestra.fr
-//   SMTP_TO=blr@automaestra.fr        (destinataire, souvent le même)
+//   SMTP_PASS=••••••••           (mot de passe de la boîte)
+//   SMTP_FROM=blr@automaestra.fr (doit matcher SMTP_USER chez IONOS)
+//   SMTP_TO=blr@automaestra.fr   (où recevoir)
+//
+// Diagnostic : GET /api/contact?debug=1 renvoie l'état de la config sans révéler les secrets.
 
 import nodemailer from 'nodemailer';
 
-const LIMITE = 5;                    // 5 messages / IP / fenêtre
-const FENETRE_MS = 10 * 60 * 1000;   // 10 minutes
-const memoire = new Map();           // IP -> [timestamps]
+const LIMITE = 5;
+const FENETRE_MS = 10 * 60 * 1000;
+const memoire = new Map();
 
 function tauxDepasse(ip) {
   const maintenant = Date.now();
   const anciens = memoire.get(ip) || [];
   const recents = anciens.filter((t) => maintenant - t < FENETRE_MS);
-  if (recents.length >= LIMITE) {
-    memoire.set(ip, recents);
-    return true;
-  }
-  recents.push(maintenant);
-  memoire.set(ip, recents);
-  return false;
+  if (recents.length >= LIMITE) { memoire.set(ip, recents); return true; }
+  recents.push(maintenant); memoire.set(ip, recents); return false;
 }
 
 function propre(valeur, max) {
-  if (typeof valeur !== 'string') return '';
-  return valeur.trim().slice(0, max).replace(/[<>]/g, '');
+  if (valeur == null) return '';
+  return String(valeur).trim().slice(0, max).replace(/[<>]/g, '');
 }
 
 function echappe(s) {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// Parse le body quelle que soit la façon dont Vercel nous l'a passé
+async function lireBody(req) {
+  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) return req.body;
+
+  let brut = '';
+  if (typeof req.body === 'string') {
+    brut = req.body;
+  } else if (Buffer.isBuffer(req.body)) {
+    brut = req.body.toString('utf8');
+  } else {
+    brut = await new Promise((ok) => {
+      let acc = '';
+      req.on('data', (c) => (acc += c));
+      req.on('end', () => ok(acc));
+      req.on('error', () => ok(''));
+    });
+  }
+  if (!brut) return {};
+
+  const ct = String(req.headers['content-type'] || '').toLowerCase();
+  if (ct.includes('application/json')) {
+    try { return JSON.parse(brut); } catch { return {}; }
+  }
+  if (ct.includes('application/x-www-form-urlencoded')) {
+    const o = {};
+    for (const pair of brut.split('&')) {
+      const [k, v = ''] = pair.split('=');
+      if (k) o[decodeURIComponent(k.replace(/\+/g, ' '))] = decodeURIComponent(v.replace(/\+/g, ' '));
+    }
+    return o;
+  }
+  try { return JSON.parse(brut); } catch { return {}; }
 }
 
 export default async function handler(req, res) {
+  // Diagnostic : vérifie que les env vars sont bien là, sans les révéler
+  if (req.method === 'GET' && (req.query || {}).debug === '1') {
+    return res.status(200).json({
+      ok: true,
+      config: {
+        host: process.env.SMTP_HOST || null,
+        port: process.env.SMTP_PORT || null,
+        user_set: !!process.env.SMTP_USER,
+        pass_set: !!process.env.SMTP_PASS,
+        from_set: !!process.env.SMTP_FROM,
+        to_set: !!process.env.SMTP_TO,
+        nodemailer_version: nodemailer.version || null,
+      }
+    });
+  }
+
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, erreur: 'methode' });
   }
 
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || 'inconnu';
-  if (tauxDepasse(ip)) {
-    return res.status(429).json({ ok: false, erreur: 'taux' });
-  }
+  if (tauxDepasse(ip)) return res.status(429).json({ ok: false, erreur: 'taux' });
 
-  let corps = req.body;
-  if (typeof corps === 'string') {
-    try { corps = JSON.parse(corps); } catch { corps = {}; }
-  }
-  corps = corps || {};
+  const corps = await lireBody(req);
 
-  // Pot de miel : si le champ caché est rempli, c'est un bot
   if (corps.site && String(corps.site).length > 0) {
-    return res.status(200).json({ ok: true }); // on simule le succès pour le bot
+    return res.status(200).json({ ok: true }); // bot : on simule le succès
   }
 
   const prenom = propre(corps.prenom, 80);
   const telephone = propre(corps.telephone, 40);
   const formule = propre(corps.formule, 120);
-  const consentement = corps.consentement === 'oui' || corps.consentement === true || corps.consentement === 'on';
+  const cons = corps.consentement;
+  const consentement = cons === 'oui' || cons === true || cons === 'on' || cons === 'true';
 
   if (!prenom || !telephone || !consentement) {
-    return res.status(400).json({ ok: false, erreur: 'champs' });
+    return res.status(400).json({ ok: false, erreur: 'champs', recu: { prenom: !!prenom, telephone: !!telephone, consentement } });
   }
 
-  // Normalisation très simple du téléphone (chiffres + + initial)
   const telNormalise = telephone.replace(/[^\d+]/g, '');
   if (telNormalise.replace(/\D/g, '').length < 9) {
     return res.status(400).json({ ok: false, erreur: 'telephone' });
@@ -82,10 +119,12 @@ export default async function handler(req, res) {
     return res.status(500).json({ ok: false, erreur: 'config' });
   }
 
+  const port = Number(SMTP_PORT) || 465;
   const transport = nodemailer.createTransport({
     host: SMTP_HOST,
-    port: Number(SMTP_PORT) || 465,
-    secure: Number(SMTP_PORT) !== 587, // 465 = SSL, 587 = STARTTLS
+    port,
+    secure: port === 465,      // 465 = SSL implicite, 587 = STARTTLS
+    requireTLS: port === 587,
     auth: { user: SMTP_USER, pass: SMTP_PASS },
   });
 
@@ -93,14 +132,14 @@ export default async function handler(req, res) {
   const texte = [
     'Nouveau formulaire de rappel sur automaestra.fr',
     '',
-    `Prénom      : ${prenom}`,
-    `Téléphone   : ${telNormalise}`,
-    `Formule     : ${formule}`,
-    `Consentement: oui`,
+    `Prénom       : ${prenom}`,
+    `Téléphone    : ${telNormalise}`,
+    `Formule      : ${formule}`,
+    `Consentement : oui`,
     '',
-    `IP          : ${ip}`,
-    `User-Agent  : ${req.headers['user-agent'] || ''}`,
-    `Date        : ${new Date().toISOString()}`,
+    `IP           : ${ip}`,
+    `User-Agent   : ${req.headers['user-agent'] || ''}`,
+    `Date         : ${new Date().toISOString()}`,
   ].join('\n');
 
   const html = `
@@ -116,17 +155,18 @@ export default async function handler(req, res) {
     </p>`;
 
   try {
-    await transport.sendMail({
+    const info = await transport.sendMail({
       from: `"Maestra — site" <${SMTP_FROM}>`,
       to: SMTP_TO,
-      replyTo: `"${prenom.replace(/"/g, '')}" <${SMTP_FROM}>`,
+      replyTo: SMTP_FROM,
       subject: sujet,
       text: texte,
       html,
     });
+    console.log('SMTP ok', info.messageId);
     return res.status(200).json({ ok: true });
   } catch (e) {
-    console.error('SMTP', e && e.message);
-    return res.status(502).json({ ok: false, erreur: 'smtp' });
+    console.error('SMTP erreur', e && e.message, e && e.code);
+    return res.status(502).json({ ok: false, erreur: 'smtp', detail: e && e.message });
   }
 }
