@@ -122,23 +122,29 @@
 <main id="top">
   <section class="hero hero--search" data-enter aria-labelledby="hero-h">
     <div class="wrap hero__wrap">
-      <div class="hero__search-grid">
-        <p class="hero__kicker"><span class="stars" aria-hidden="true">★★★★★</span> <b>5,0/5</b> · <span data-avis-count>23</span> avis vérifiés</p>
-        <h1 id="hero-h">Ton permis B à <span class="hero__accent">Bourg-la-Reine</span>, forfaits dès 500 €</h1>
-        <p class="hero__lead">Trouve une formation adaptée à ton profil, dans ta ville. Présentation à l'examen sous 14 jours selon ton éligibilité et les disponibilités de l'agence.</p>
+      <div class="hero__search-split">
+        <div class="hero__search-copy">
+          <p class="hero__kicker"><span class="stars" aria-hidden="true">★★★★★</span> <b>5,0/5</b> · <span data-avis-count>23</span> avis vérifiés</p>
+          <h1 id="hero-h">Votre permis B à <span class="hero__accent">Bourg-la-Reine</span>, forfaits dès 500 €</h1>
+          <p class="hero__lead">Maestra, l'auto-école de Bourg-la-Reine. Programme adapté selon votre objectif — code seul, boîte manuelle ou automatique, conduite accompagnée.</p>
 
-        <form class="hero-search" id="start-form" novalidate>
-          <div class="hero-search__field">
-            <label for="ville">Dans quelle ville habitez-vous ?</label>
-            <input id="ville" name="ville" type="text" value="Bourg-la-Reine" autocomplete="address-level2" required>
-          </div>
-          <div class="hero-search__check">
-            <input id="rgpd" name="rgpd" type="checkbox" value="oui" required>
-            <label for="rgpd">J'accepte que Maestra enregistre ma demande et me recontacte pour chercher un forfait. <a href="confidentialite.html">Confidentialité</a>. Aucun consentement publicitaire n'est requis.</label>
-          </div>
-          <button type="submit" class="btn btn--primary btn--xl">Trouver mon forfait <span aria-hidden="true">→</span></button>
-          <p class="hero-search__sub">Inscription en ligne gratuite · paiement à l'agence · 6 questions, 1 minute.</p>
-        </form>
+          <form class="hero-search" id="start-form" novalidate>
+            <div class="hero-search__field">
+              <label for="ville">Dans quelle ville habitez-vous ?</label>
+              <input id="ville" name="ville" type="text" value="Bourg-la-Reine" autocomplete="address-level2" required>
+            </div>
+            <div class="hero-search__check">
+              <input id="rgpd" name="rgpd" type="checkbox" value="oui" required>
+              <label for="rgpd">J'accepte que Maestra enregistre ma demande et me recontacte. <a href="confidentialite.html">Confidentialité</a>. Aucun consentement publicitaire n'est requis.</label>
+            </div>
+            <button type="submit" class="btn btn--primary btn--xl">Trouver mon forfait <span aria-hidden="true">→</span></button>
+            <p class="hero-search__sub">Inscription en ligne gratuite · paiement à l'agence · 6 questions, 1 minute.</p>
+          </form>
+        </div>
+
+        <figure class="hero__search-media" aria-hidden="true">
+          <img src="img/voiture.jpg" alt="" fetchpriority="high" width="900" height="1100">
+        </figure>
       </div>
     </div>
   </section>
@@ -154,7 +160,7 @@
         <li>
           <span class="steps3__num" aria-hidden="true">1</span>
           <h3>Votre ville</h3>
-          <p>Vous nous dites où vous habitez — Bourg-la-Reine, Antony, Sceaux, Fontenay, Cachan… — pour qu'on cale le planning au bon endroit.</p>
+          <p>Vous nous dites d'où vous venez — pour qu'on cale un planning qui tient compte de vos trajets jusqu'à l'agence.</p>
         </li>
         <li>
           <span class="steps3__num" aria-hidden="true">2</span>
@@ -163,8 +169,8 @@
         </li>
         <li>
           <span class="steps3__num" aria-hidden="true">3</span>
-          <h3>Vos forfaits</h3>
-          <p>Vous voyez les formules adaptées à votre profil (500 € pour le code seul, 899 € automatique 14 h, 1 149 € manuelle 20 h, 1 349 € automatique 20 h) et on vous rappelle.</p>
+          <h3>Votre forfait</h3>
+          <p>Nous vous rappelons avec la formule adaptée à votre profil et le détail du programme — sans engagement et sans paiement en ligne.</p>
         </li>
       </ol>
     </div>
@@ -179,7 +185,7 @@
         <ul class="promise__points">
           <li><svg class="ic-check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Inscription en ligne <b>gratuite</b></li>
           <li><svg class="ic-check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Paiement à l'auto-école, en <b>3 fois</b> possible</li>
-          <li><svg class="ic-check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Présentation à l'examen sous <b>14 jours</b> selon éligibilité</li>
+          <li><svg class="ic-check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Programme adapté</b> selon votre objectif</li>
           <li><svg class="ic-check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 5.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Même moniteur de bout en bout, sur demande</li>
         </ul>
         <a class="btn btn--primary" href="#start-form">Découvrir mes forfaits <span aria-hidden="true">→</span></a>
