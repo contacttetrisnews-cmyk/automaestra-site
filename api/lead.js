@@ -73,6 +73,8 @@ export default async function handler(req, res) {
   const mois_cible = propre(corps.mois_cible, 40);
   const experience = propre(corps.experience, 20);
   const rgpd = corps.rgpd === 'oui' || corps.rgpd === true || corps.rgpd === 'on';
+  const etape = propre(corps.etape, 20) || 'complet'; // 'partiel' (après étape 1) ou 'complet'
+  const partiel = etape === 'partiel';
 
   if (!prenom || !telephone || !rgpd || !source) {
     return res.status(400).json({ ok: false, erreur: 'champs' });
@@ -102,9 +104,16 @@ export default async function handler(req, res) {
   const nephLib = { oui: 'Oui, obtenu', non: 'Non', inconnu: 'Ne sait pas ce que c\'est' }[neph] || neph;
   const expLib = { jamais: 'Jamais touché un volant', un_peu: 'Quelques heures', souvent: 'Régulièrement' }[experience] || experience;
 
-  const sujet = `Nouveau prospect qualifié — ${prenom} (${ville})`;
+  const sujet = partiel
+    ? `[À rappeler] Prospect commencé — ${prenom} (${ville})`
+    : `[Qualifié ✓] Prospect complet — ${prenom} (${ville})`;
+
+  const enteteTexte = partiel
+    ? 'PROSPECT COMMENCÉ sur automaestra.fr (étape 1 validée, parcours en cours)'
+    : 'Parcours d\'inscription COMPLÉTÉ sur automaestra.fr';
+
   const texte = [
-    'Nouveau parcours d\'inscription complété sur automaestra.fr',
+    enteteTexte,
     '',
     `Prénom      : ${prenom}`,
     `Téléphone   : ${telNormalise}`,
@@ -112,18 +121,23 @@ export default async function handler(req, res) {
     `Ville       : ${ville}`,
     `Source      : ${source}`,
     '',
-    `Code        : ${codeLib}`,
-    `NEPH        : ${nephLib}`,
-    `Mois cible  : ${mois_cible}`,
-    `Expérience  : ${expLib}`,
+    partiel ? '(Les réponses code / NEPH / mois / expérience ne sont pas encore remplies.' : `Code        : ${codeLib}`,
+    partiel ? ' Un second e-mail suivra si le prospect finit le parcours.)' : `NEPH        : ${nephLib}`,
+    partiel ? '' : `Mois cible  : ${mois_cible}`,
+    partiel ? '' : `Expérience  : ${expLib}`,
     '',
     `Consentement: oui`,
     `IP          : ${ip}`,
     `Date        : ${new Date().toISOString()}`,
-  ].join('\n');
+  ].filter((l) => l !== '' || true).join('\n');
+
+  const banniere = partiel
+    ? '<div style="background:#FFF4E6;border-left:4px solid #D97706;padding:10px 14px;margin-bottom:14px;font-family:system-ui;font-size:13px;color:#7C2D12"><b>Prospect commencé</b> — coordonnées déjà renseignées, questionnaire en cours. Un 2e e-mail suivra si le parcours est terminé.</div>'
+    : '<div style="background:#D1FAE5;border-left:4px solid #047857;padding:10px 14px;margin-bottom:14px;font-family:system-ui;font-size:13px;color:#064E3B"><b>Prospect qualifié</b> — parcours complet, profil connu.</div>';
 
   const html = `
-    <h2 style="font-family:system-ui;margin:0 0 12px">Prospect qualifié — Maestra</h2>
+    ${banniere}
+    <h2 style="font-family:system-ui;margin:0 0 12px">${partiel ? 'Prospect commencé' : 'Prospect qualifié'} — Maestra</h2>
     <table style="font-family:system-ui;border-collapse:collapse;line-height:1.7">
       <tr><td style="padding-right:16px"><b>Prénom</b></td><td>${echappe(prenom)}</td></tr>
       <tr><td><b>Téléphone</b></td><td><a href="tel:${echappe(telNormalise)}">${echappe(telNormalise)}</a></td></tr>
@@ -131,11 +145,12 @@ export default async function handler(req, res) {
       <tr><td colspan="2"><hr style="border:none;border-top:1px solid #eee;margin:8px 0"></td></tr>
       <tr><td><b>Ville</b></td><td>${echappe(ville)}</td></tr>
       <tr><td><b>Source</b></td><td>${echappe(source)}</td></tr>
+      ${partiel ? '' : `
       <tr><td colspan="2"><hr style="border:none;border-top:1px solid #eee;margin:8px 0"></td></tr>
       <tr><td><b>Code</b></td><td>${echappe(codeLib)}</td></tr>
       <tr><td><b>NEPH</b></td><td>${echappe(nephLib)}</td></tr>
       <tr><td><b>Mois cible</b></td><td>${echappe(mois_cible)}</td></tr>
-      <tr><td><b>Expérience</b></td><td>${echappe(expLib)}</td></tr>
+      <tr><td><b>Expérience</b></td><td>${echappe(expLib)}</td></tr>`}
     </table>
     <p style="font-family:system-ui;color:#666;font-size:12px;margin-top:16px">
       IP ${echappe(ip)} — ${echappe(new Date().toISOString())}

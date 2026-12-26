@@ -83,15 +83,44 @@
     el.classList.add('is-shake');
   }
 
+  // Collecte toutes les valeurs du formulaire
+  function recolter() {
+    var d = {};
+    form.querySelectorAll('input, select, textarea').forEach(function (el) {
+      if (!el.name) return;
+      if (el.type === 'checkbox') { if (el.checked) d[el.name] = el.value || 'on'; }
+      else if (el.type === 'radio') { if (el.checked) d[el.name] = el.value; }
+      else { d[el.name] = el.value; }
+    });
+    return d;
+  }
+
+  // Envoi "prospect commencé" après l'étape 1, une seule fois
+  function envoyerPartiel() {
+    try { if (sessionStorage.getItem('maestra-partiel-envoye') === 'oui') return; } catch (e) {}
+    var d = recolter();
+    d.etape = 'partiel';
+    fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(d),
+      keepalive: true,
+    }).then(function () {
+      try { sessionStorage.setItem('maestra-partiel-envoye', 'oui'); } catch (e2) {}
+    }).catch(function () { /* silencieux côté client */ });
+  }
+
   // Suivant
   form.addEventListener('click', function (e) {
     var suiv = e.target.closest && e.target.closest('[data-next]');
     if (suiv) {
       if (!valider(courant)) return;
+      var ancien = courant;
       afficherEtape(Math.min(courant + 1, NB));
-      // dataLayer : étape franchie
+      // Après l'étape 1 validée : capture précoce des coordonnées
+      if (ancien === 1) envoyerPartiel();
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'parcours_step', step: courant });
+      window.dataLayer.push({ event: 'parcours_step', step: ancien });
       return;
     }
     var prec = e.target.closest && e.target.closest('[data-prev]');
@@ -111,13 +140,8 @@
     if (statut) { statut.textContent = ''; statut.setAttribute('data-type', ''); }
     if (bouton) { bouton.disabled = true; var texteOrig = bouton.textContent; bouton.textContent = 'Envoi…'; }
 
-    var donnees = {};
-    form.querySelectorAll('input, select, textarea').forEach(function (el) {
-      if (!el.name) return;
-      if (el.type === 'checkbox') { if (el.checked) donnees[el.name] = el.value || 'on'; }
-      else if (el.type === 'radio') { if (el.checked) donnees[el.name] = el.value; }
-      else { donnees[el.name] = el.value; }
-    });
+    var donnees = recolter();
+    donnees.etape = 'complet';
 
     fetch('/api/lead', {
       method: 'POST',
