@@ -603,3 +603,16 @@ body.m-inscription { background: var(--m-bg); color: var(--m-ink); }
   body { padding-bottom: 72px; }
   body.m-inscription { padding-bottom: 72px; }
 }
+
+/* Ligne de réassurance locale sous le CTA du hero */
+.m-hero__form-trust {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  background: rgba(200,146,59,0.08);
+  border: 1px solid rgba(200,146,59,0.2);
+  border-radius: 10px;
+  font-size: 13px; color: var(--m-ink-soft);
+  text-align: center;
+}
+.m-hero__form-trust svg { width: 14px; height: 14px; color: var(--m-accent-soft); flex-shrink: 0; }
