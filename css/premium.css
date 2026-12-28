@@ -500,7 +500,47 @@ body.m-inscription { background: var(--m-bg); color: var(--m-ink); }
   40%{transform:translateX(5px)} 60%{transform:translateX(-3px)} 80%{transform:translateX(3px)}
 }
 .m-hero__form-error { color: #FF9B9B; font-size: 13px; margin: -8px 0 12px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.m-hero__form-error[hidden] { display: none; }
 .m-hero__form-error::before { content: "⚠"; font-size: 14px; }
+
+/* Nav : bouton "Appeler" + WhatsApp en haut */
+.m-nav__actions { display: flex; align-items: center; gap: 10px; }
+.m-nav__tel, .m-nav__wa {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--m-line-strong); border-radius: 999px;
+  font-size: 13px; font-weight: 500; color: var(--m-ink-soft);
+  transition: border-color .15s, color .15s;
+}
+.m-nav__tel:hover { border-color: var(--m-accent); color: var(--m-ink); }
+.m-nav__wa { color: #25D366; border-color: rgba(37,211,102,0.4); }
+.m-nav__wa:hover { border-color: #25D366; background: rgba(37,211,102,0.08); }
+.m-nav__tel svg, .m-nav__wa svg { width: 16px; height: 16px; }
+@media (max-width: 1099px) {
+  .m-nav__tel span, .m-nav__wa span { display: none; }
+  .m-nav__tel, .m-nav__wa { padding: 10px; width: 40px; height: 40px; justify-content: center; }
+}
+@media (max-width: 879px) {
+  .m-nav__cta { display: none; }
+  .m-nav__actions .m-nav__tel, .m-nav__actions .m-nav__wa { display: inline-flex; }
+}
+
+/* Autres formules (sous la vedette) */
+.m-more-plans {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin: 40px auto 0; max-width: 1080px;
+}
+.m-more-plan {
+  background: transparent; border: 1px solid var(--m-line);
+  border-radius: 14px; padding: 22px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  transition: border-color .15s;
+}
+.m-more-plan:hover { border-color: var(--m-line-strong); }
+.m-more-plan__label { font-size: 14px; color: var(--m-ink-soft); }
+.m-more-plan__label b { display: block; color: var(--m-ink); font-family: "Fraunces", serif; font-weight: 400; font-size: 16px; margin-bottom: 3px; }
+.m-more-plan__price { font-family: "Fraunces", serif; font-weight: 400; font-size: 22px; color: var(--m-accent-soft); letter-spacing: -0.01em; }
+@media (max-width: 879px) { .m-more-plans { grid-template-columns: 1fr; } }
 
 /* Datalist : ajuste l'input pour qu'il montre la liste comme un select */
 .m-hero__form-row input[list] { background-image: linear-gradient(45deg, transparent 50%, var(--m-muted) 50%), linear-gradient(135deg, var(--m-muted) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }

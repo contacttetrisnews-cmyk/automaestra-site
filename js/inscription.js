@@ -194,7 +194,10 @@
     if (courant < 5) {
       e.preventDefault();
       if (!valider(courant)) return;
+      var ancien = courant;
       afficherEtape(courant + 1);
+      // Capture précoce aussi via Entrée, pas seulement via clic sur Suivant
+      if (ancien === 1) envoyerPartiel();
     }
   });
 
