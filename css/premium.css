@@ -616,3 +616,21 @@ body.m-inscription { background: var(--m-bg); color: var(--m-ink); }
   text-align: center;
 }
 .m-hero__form-trust svg { width: 14px; height: 14px; color: var(--m-accent-soft); flex-shrink: 0; }
+
+/* Grille 4 forfaits sur l'accueil */
+.m-plans4__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.m-plan__list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; flex: 1; }
+.m-plan__list li { font-size: 13px; color: var(--m-muted); line-height: 1.5; padding-left: 16px; position: relative; }
+.m-plan__list li::before { content: "·"; position: absolute; left: 0; color: var(--m-accent); font-weight: 700; }
+.m-plan__list b { color: var(--m-ink); font-weight: 600; }
+
+@media (max-width: 1099px) {
+  .m-plans4__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 599px) {
+  .m-plans4__grid { grid-template-columns: 1fr; }
+}

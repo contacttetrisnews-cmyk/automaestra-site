@@ -100,6 +100,25 @@
     try { if (sessionStorage.getItem('maestra-partiel-envoye') === 'oui') return; } catch (e) {}
     var d = recolter();
     d.etape = 'partiel';
+
+    // Pixel de conversion déclenché au premier Suivant validé : GA4 "generate_lead"
+    // + event générique pour Meta Pixel / Google Ads / autres tags via GTM
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'generate_lead',
+      form_name: 'inscription',
+      form_step: 'partiel',
+      lead_type: 'prospect_commence',
+      value: 0,
+      currency: 'EUR',
+      source: d.source || '',
+      ville: d.ville || '',
+    });
+    // Meta Pixel (si chargé via GTM) : event "Lead"
+    if (typeof window.fbq === 'function') {
+      try { window.fbq('track', 'Lead', { content_name: 'preinscription', value: 0, currency: 'EUR' }); } catch (e3) {}
+    }
+
     fetch('/api/lead', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
