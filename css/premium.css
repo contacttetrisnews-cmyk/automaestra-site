@@ -1131,3 +1131,46 @@ body.m-inscription { background: var(--m-bg); color: var(--m-ink); }
   .m-article__body h2 { margin-top: 52px; }
   .m-dropcap__letter { font-size: 64px; padding: 8px 10px 0 0; }
 }
+
+/* ===== Section Journal sur l'accueil ===== */
+.m-journal__card {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 0;
+  background: var(--m-surface);
+  border: 1px solid var(--m-line);
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none !important;
+  color: var(--m-ink);
+  transition: all .25s;
+  margin-top: 32px;
+}
+.m-journal__card:hover { border-color: var(--m-accent); transform: translateY(-3px); }
+.m-journal__body { padding: 36px 40px; }
+.m-journal__eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--m-accent); font-weight: 600; margin: 0 0 14px; }
+.m-journal__h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; color: var(--m-ink); margin: 0 0 14px; letter-spacing: -0.01em; }
+.m-journal__p { color: var(--m-ink-soft); font-size: 15px; line-height: 1.65; margin: 0 0 20px; }
+.m-journal__link { display: inline-flex; align-items: center; gap: 8px; color: var(--m-accent); font-weight: 500; font-size: 14px; letter-spacing: 0.02em; }
+.m-journal__card:hover .m-journal__link span { transform: translateX(3px); }
+.m-journal__link span { transition: transform .2s; }
+.m-journal__stats {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 36px;
+  background: linear-gradient(135deg, rgba(200,146,59,0.1), rgba(200,146,59,0.02));
+  border-left: 1px solid var(--m-line);
+  gap: 22px;
+}
+.m-journal__num { font-family: 'Fraunces', serif; font-weight: 300; font-size: 28px; color: var(--m-accent); margin: 0; line-height: 1; letter-spacing: -0.02em; }
+.m-journal__lbl { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--m-muted); margin: 6px 0 0; }
+.m-journal__more { text-align: center; margin: 28px 0 0; font-size: 14px; }
+.m-journal__more a { color: var(--m-muted); text-decoration: none; }
+.m-journal__more a:hover { color: var(--m-accent); }
+
+@media (max-width: 767px) {
+  .m-journal__card { grid-template-columns: 1fr; }
+  .m-journal__stats { flex-direction: row; justify-content: space-around; border-left: 0; border-top: 1px solid var(--m-line); padding: 24px; gap: 12px; }
+  .m-journal__body { padding: 28px 24px; }
+}
