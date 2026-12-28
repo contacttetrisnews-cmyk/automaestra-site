@@ -571,3 +571,35 @@ body.m-inscription { background: var(--m-bg); color: var(--m-ink); }
 @media (max-width: 520px) {
   .m-hero__contact-row { grid-template-columns: 1fr; }
 }
+
+/* ===== Barre fixe mobile : Appeler + WhatsApp ===== */
+.m-stickybar { display: none; }
+@media (max-width: 767px) {
+  .m-stickybar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(13,17,16,0.88);
+    backdrop-filter: blur(18px) saturate(140%);
+    border-top: 1px solid var(--m-line-strong);
+    z-index: 40;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.3);
+  }
+  .m-stickybar__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px;
+    border-radius: 12px;
+    font-size: 15px; font-weight: 500;
+    transition: transform .12s;
+  }
+  .m-stickybar__btn:active { transform: translateY(1px); }
+  .m-stickybar__btn svg { width: 18px; height: 18px; }
+  .m-stickybar__btn--tel { background: var(--m-accent); color: var(--m-accent-ink); }
+  .m-stickybar__btn--wa { background: #25D366; color: #fff; }
+  /* Évite que le footer colle à la barre */
+  body { padding-bottom: 72px; }
+  body.m-inscription { padding-bottom: 72px; }
+}
