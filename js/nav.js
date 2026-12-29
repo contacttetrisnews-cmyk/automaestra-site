@@ -27,7 +27,8 @@
       cta.style.cssText = [
         'display: flex',
         'position: static',
-        'margin-top: 32px',
+        'margin-top: auto',
+        'margin-bottom: 16px',
         'padding: 18px 24px',
         'justify-content: center',
         'align-items: center',
