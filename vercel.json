@@ -1,0 +1,46 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/boutique",
+      "destination": "/tarifs.html",
+      "permanent": true
+    },
+    {
+      "source": "/boutique/:path*",
+      "destination": "/tarifs.html",
+      "permanent": true
+    },
+    {
+      "source": "/panier",
+      "destination": "/inscription.html",
+      "permanent": true
+    },
+    {
+      "source": "/panier/:path*",
+      "destination": "/inscription.html",
+      "permanent": true
+    },
+    {
+      "source": "/compte",
+      "destination": "/inscription.html",
+      "permanent": true
+    },
+    {
+      "source": "/compte/:path*",
+      "destination": "/inscription.html",
+      "permanent": true
+    },
+    {
+      "source": "/checkout",
+      "destination": "/inscription.html",
+      "permanent": true
+    },
+    {
+      "source": "/checkout/:path*",
+      "destination": "/inscription.html",
+      "permanent": true
+    }
+  ]
+}
