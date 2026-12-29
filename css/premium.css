@@ -1147,6 +1147,8 @@ body.m-inscription { background: var(--m-bg); color: var(--m-ink); }
   margin-top: 32px;
 }
 .m-journal__card:hover { border-color: var(--m-accent); transform: translateY(-3px); }
+.m-journal__card + .m-journal__card { margin-top: 20px; }
+.m-journal__card--alt .m-journal__stats { background: linear-gradient(135deg, rgba(245,239,224,0.05), rgba(245,239,224,0.01)); }
 .m-journal__body { padding: 36px 40px; }
 .m-journal__eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--m-accent); font-weight: 600; margin: 0 0 14px; }
 .m-journal__h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; color: var(--m-ink); margin: 0 0 14px; letter-spacing: -0.01em; }
