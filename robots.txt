@@ -73,4 +73,4 @@ Allow: /
 User-agent: DuckAssistBot
 Allow: /
 
-Sitemap: https://www.automaestra.fr/sitemap.xml
+Sitemap: https://automaestra.fr/sitemap.xml
