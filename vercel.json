@@ -1,44 +1,52 @@
 {
   "redirects": [
-    {
-      "source": "/boutique",
-      "destination": "/tarifs.html",
-      "permanent": true
-    },
-    {
-      "source": "/boutique/:path*",
-      "destination": "/tarifs.html",
-      "permanent": true
-    },
-    {
-      "source": "/panier",
-      "destination": "/inscription.html",
-      "permanent": true
-    },
-    {
-      "source": "/panier/:path*",
-      "destination": "/inscription.html",
-      "permanent": true
-    },
-    {
-      "source": "/compte",
-      "destination": "/inscription.html",
-      "permanent": true
-    },
-    {
-      "source": "/compte/:path*",
-      "destination": "/inscription.html",
-      "permanent": true
-    },
-    {
-      "source": "/checkout",
-      "destination": "/inscription.html",
-      "permanent": true
-    },
-    {
-      "source": "/checkout/:path*",
-      "destination": "/inscription.html",
-      "permanent": true
-    }
+    { "source": "/a-propos-de-nous", "destination": "/", "permanent": true },
+    { "source": "/a-propos-de-nous/", "destination": "/", "permanent": true },
+    { "source": "/a-propos", "destination": "/", "permanent": true },
+    { "source": "/a-propos/", "destination": "/", "permanent": true },
+    { "source": "/contactez-nous", "destination": "/#agence", "permanent": true },
+    { "source": "/contactez-nous/", "destination": "/#agence", "permanent": true },
+    { "source": "/contact", "destination": "/#agence", "permanent": true },
+    { "source": "/contact/", "destination": "/#agence", "permanent": true },
+    { "source": "/accueil", "destination": "/", "permanent": true },
+    { "source": "/accueil/", "destination": "/", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/home/", "destination": "/", "permanent": true },
+    { "source": "/tarifs", "destination": "/tarifs.html", "permanent": true },
+    { "source": "/tarifs/", "destination": "/tarifs.html", "permanent": true },
+    { "source": "/prix", "destination": "/tarifs.html", "permanent": true },
+    { "source": "/prix/", "destination": "/tarifs.html", "permanent": true },
+    { "source": "/nos-tarifs", "destination": "/tarifs.html", "permanent": true },
+    { "source": "/nos-tarifs/", "destination": "/tarifs.html", "permanent": true },
+    { "source": "/formules", "destination": "/tarifs.html", "permanent": true },
+    { "source": "/formules/", "destination": "/tarifs.html", "permanent": true },
+    { "source": "/forfaits", "destination": "/#forfaits", "permanent": true },
+    { "source": "/forfaits/", "destination": "/#forfaits", "permanent": true },
+    { "source": "/inscription", "destination": "/inscription.html", "permanent": true },
+    { "source": "/inscription/", "destination": "/inscription.html", "permanent": true },
+    { "source": "/inscrivez-vous", "destination": "/inscription.html", "permanent": true },
+    { "source": "/inscrivez-vous/", "destination": "/inscription.html", "permanent": true },
+    { "source": "/galerie", "destination": "/", "permanent": true },
+    { "source": "/galerie/", "destination": "/", "permanent": true },
+    { "source": "/actualites", "destination": "/blog/", "permanent": true },
+    { "source": "/actualites/", "destination": "/blog/", "permanent": true },
+    { "source": "/actualite", "destination": "/blog/", "permanent": true },
+    { "source": "/actualite/", "destination": "/blog/", "permanent": true },
+    { "source": "/news", "destination": "/blog/", "permanent": true },
+    { "source": "/news/", "destination": "/blog/", "permanent": true },
+    { "source": "/avis", "destination": "/#avis", "permanent": true },
+    { "source": "/avis/", "destination": "/#avis", "permanent": true },
+    { "source": "/temoignages", "destination": "/#avis", "permanent": true },
+    { "source": "/temoignages/", "destination": "/#avis", "permanent": true },
+    { "source": "/mentions-legales", "destination": "/mentions-legales.html", "permanent": true },
+    { "source": "/mentions-legales/", "destination": "/mentions-legales.html", "permanent": true },
+    { "source": "/boutique", "destination": "/tarifs.html", "permanent": true },
+    { "source": "/boutique/:path*", "destination": "/tarifs.html", "permanent": true },
+    { "source": "/panier", "destination": "/inscription.html", "permanent": true },
+    { "source": "/panier/:path*", "destination": "/inscription.html", "permanent": true },
+    { "source": "/compte", "destination": "/inscription.html", "permanent": true },
+    { "source": "/compte/:path*", "destination": "/inscription.html", "permanent": true },
+    { "source": "/checkout", "destination": "/inscription.html", "permanent": true },
+    { "source": "/checkout/:path*", "destination": "/inscription.html", "permanent": true }
   ]
 }
